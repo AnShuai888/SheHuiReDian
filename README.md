@@ -21,13 +21,18 @@ SheHuiReDian/
 │   ├── douyin_latest.json
 │   ├── toutiao_latest.json
 │   └── zhihu_latest.json
-├── .gitignore              # 忽略 data/ 与 Python 缓存
-└── scripts/
+├── .gitignore              # 忽略 data/、scripts/、.workbuddy/ 与 Python 缓存
+├── .workbuddy/             # 本地项目记忆，不上传仓库
+└── scripts/                # 仅本地保留，不上传仓库（仓库只发布页面）
     ├── fetch_hot.py        # 抓 60s API → 每平台一份 JSON 快照
     └── gen_pages.py        # JSON → 5 个榜单页 + 1 个聚合首页
 ```
 
+> 仓库只发布部署所需内容（6 个 HTML + 本说明 + .gitignore）。`data/`、`scripts/`、`.workbuddy/` 均只在本地，clone 仓库后需自行保留或重建脚本才能重新生成页面。
+
 ## 手动运行
+
+以下步骤仅在本地脚本存在时可用：
 
 ```bash
 PY="C:/Users/16595/.workbuddy/binaries/python/versions/3.13.12/python.exe"
