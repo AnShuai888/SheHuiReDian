@@ -1,0 +1,6 @@
+# 数据快照：本地抓取/生成页面用，不上仓库（GitHub Pages 只发布 index.html）
+data/
+
+# Python 缓存
+__pycache__/
+*.pyc
