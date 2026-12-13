@@ -1,0 +1,75 @@
+name: 部署后清除 Cloudflare 缓存
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+
+    steps:
+      - name: 等待 GitHub Pages 构建完成
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          for i in $(seq 1 60); do
+            build=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" \
+              --jq '{status: .status, sha: .commit}' 2>/dev/null || echo '{}')
+            status=$(echo "$build" | jq -r '.status // "none"')
+            sha=$(echo "$build" | jq -r '.sha // ""')
+            echo "[$i/60] Pages build status=$status sha=$sha"
+            if [ "$sha" = "$TARGET_SHA" ] && [ "$status" = "built" ]; then
+              echo "Pages 已部署本次提交"
+              exit 0
+            fi
+            if [ "$status" = "errored" ]; then
+              echo "Pages 构建失败"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "等待 Pages 构建超时，仍继续清缓存（缓存清除是幂等的）"
+
+      - name: 按 URL 清除 Cloudflare 缓存
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZONE_ID: 4077c059be31a900af5c0b8529a3d9f7
+          SITE: https://shehuiredian.aihot.space
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then
+            echo "缺少 CLOUDFLARE_API_TOKEN，跳过清缓存"
+            exit 1
+          fi
+          echo "zone_id=${ZONE_ID}"
+
+          payload=$(jq -nc --arg site "$SITE" '{
+            files: [
+              ($site + "/"),
+              ($site + "/index.html"),
+              ($site + "/weibo/"),
+              ($site + "/weibo/index.html"),
+              ($site + "/xiaohongshu/"),
+              ($site + "/xiaohongshu/index.html"),
+              ($site + "/douyin/"),
+              ($site + "/douyin/index.html"),
+              ($site + "/toutiao/"),
+              ($site + "/toutiao/index.html"),
+              ($site + "/zhihu/"),
+              ($site + "/zhihu/index.html")
+            ]
+          }')
+
+          result=$(curl -sS -X DELETE \
+            "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data "$payload")
+          echo "$result" | jq '{success, errors, messages}'
+          echo "$result" | jq -e '.success == true' >/dev/null
