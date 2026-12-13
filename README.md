@@ -9,11 +9,12 @@
 ```
 SheHuiReDian/
 ├── index.html              # 生成的静态页面（单文件、全内联、零外链）
-├── data/
+├── data/                   # 本地数据目录，已被 .gitignore 忽略、不上传仓库
 │   ├── weibo_raw.json      # 60s API 原始响应（含 hot_value，备查）
 │   ├── weibo_latest.json   # 规整后的最新快照（生成脚本读这个）
 │   └── history/            # 每次抓取的时间戳快照，便于将来做趋势
 │       └── weibo_YYYYMMDD_HHMM.json
+├── .gitignore              # 忽略 data/ 与 Python 缓存
 └── scripts/
     ├── fetch_weibo.py      # 抓取微博热搜 → JSON 快照
     └── gen_page.py         # JSON → index.html
