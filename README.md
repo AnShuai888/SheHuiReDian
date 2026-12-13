@@ -10,10 +10,7 @@
 SheHuiReDian/
 ├── index.html              # 生成的静态页面（单文件、全内联、零外链）
 ├── data/                   # 本地数据目录，已被 .gitignore 忽略、不上传仓库
-│   ├── weibo_raw.json      # 60s API 原始响应（含 hot_value，备查）
-│   ├── weibo_latest.json   # 规整后的最新快照（生成脚本读这个）
-│   └── history/            # 每次抓取的时间戳快照，便于将来做趋势
-│       └── weibo_YYYYMMDD_HHMM.json
+│   └── weibo_latest.json   # 唯一快照文件（抓取覆盖写入，生成脚本读这个）
 ├── .gitignore              # 忽略 data/ 与 Python 缓存
 └── scripts/
     ├── fetch_weibo.py      # 抓取微博热搜 → JSON 快照
@@ -25,7 +22,7 @@ SheHuiReDian/
 ```bash
 PY="C:/Users/16595/.workbuddy/binaries/python/versions/3.13.12/python.exe"
 
-# 1. 抓取（保存快照）
+# 1. 抓取（覆盖写入 data/weibo_latest.json，只保留这一份）
 "$PY" scripts/fetch_weibo.py
 
 # 2. 生成页面
@@ -40,7 +37,7 @@ PY="C:/Users/16595/.workbuddy/binaries/python/versions/3.13.12/python.exe"
 ## 数据源与口径
 
 - 数据源：`https://60s.viki.moe/v2/weibo`（60s 开源项目，聚合微博**官方热搜**）
-- 页面只显示排名；`hot_value` 原始数字仅存于 JSON 快照，不在页面展示
+- 页面只显示排名；`hot_value` 原始数字仅存于 `weibo_latest.json` 快照，不在页面展示
 - 更新方式：手动运行脚本生成快照，非实时；页面标注快照时间
 - 每条热搜带原文链接（`target=_blank rel=noopener noreferrer`），来源与免责声明见页面底部
 

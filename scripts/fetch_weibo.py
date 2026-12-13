@@ -3,11 +3,12 @@
 """抓取微博热搜榜单（数据源：60s API 聚合的微博官方热搜），保存为带时间戳的 JSON 快照。
 
 用法:
-    python fetch_weibo.py                    # 抓到 data/weibo_raw.json + data/history/weibo_YYYYMMDD_HHMM.json
+    python fetch_weibo.py                    # 抓到 data/weibo_latest.json（唯一快照文件）
     python fetch_weibo.py --dry              # 只抓不落盘，打印预览
     python fetch_weibo.py --url <自定义URL>   # 覆盖默认端点
 
-只依赖标准库。榜单条目保留原始 hot_value 供后续扩展，页面渲染时不展示。
+只依赖标准库。每次抓取直接覆盖 data/weibo_latest.json，不生成 raw/history 副本。
+榜单条目保留原始 hot_value 供后续扩展，页面渲染时不展示。
 """
 import argparse
 import json
@@ -20,8 +21,7 @@ from datetime import datetime, timezone, timedelta
 BASE_URL = "https://60s.viki.moe/v2/weibo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
-HIST_DIR = os.path.join(DATA_DIR, "history")
-RAW_PATH = os.path.join(DATA_DIR, "weibo_raw.json")
+LATEST_PATH = os.path.join(DATA_DIR, "weibo_latest.json")
 
 CST = timezone(timedelta(hours=8))
 
@@ -73,25 +73,12 @@ def normalize(obj, fetched_at):
     }
 
 
-def save(snapshot, raw_obj, fetched_at):
+def save(snapshot):
+    """只写一份规整快照，供 gen_page.py 读取；不再生成 raw/history 副本。"""
     os.makedirs(DATA_DIR, exist_ok=True)
-    os.makedirs(HIST_DIR, exist_ok=True)
-
-    # 原始响应存档（备查，含原始字段）
-    with open(RAW_PATH, "w", encoding="utf-8") as f:
-        json.dump(raw_obj, f, ensure_ascii=False, indent=2)
-
-    # 规整快照，按时间戳归档，便于将来做趋势对比
-    hist_path = os.path.join(HIST_DIR, "weibo_%s.json" % fetched_at.strftime("%Y%m%d_%H%M"))
-    with open(hist_path, "w", encoding="utf-8") as f:
+    with open(LATEST_PATH, "w", encoding="utf-8") as f:
         json.dump(snapshot, f, ensure_ascii=False, indent=2)
-
-    # 供生成脚本读取的最新规整数据
-    latest_path = os.path.join(DATA_DIR, "weibo_latest.json")
-    with open(latest_path, "w", encoding="utf-8") as f:
-        json.dump(snapshot, f, ensure_ascii=False, indent=2)
-
-    return hist_path, latest_path
+    return LATEST_PATH
 
 
 def main():
@@ -117,9 +104,8 @@ def main():
         print("(dry run, not saved)")
         return 0
 
-    hist_path, latest_path = save(snapshot, raw_obj, fetched_at)
+    latest_path = save(snapshot)
     print("SAVED latest=%s" % latest_path)
-    print("SAVED hist=%s" % hist_path)
     return 0
 
 
