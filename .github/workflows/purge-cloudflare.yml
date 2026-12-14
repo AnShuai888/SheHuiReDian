@@ -12,6 +12,9 @@ jobs:
       pages: read
 
     steps:
+      - name: 检出仓库（用于扫描归档页路径）
+        uses: actions/checkout@v4
+
       - name: 等待 GitHub Pages 构建完成
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -49,27 +52,38 @@ jobs:
           fi
           echo "zone_id=${ZONE_ID}"
 
-          payload=$(jq -nc --arg site "$SITE" '{
-            files: [
-              ($site + "/"),
-              ($site + "/index.html"),
-              ($site + "/weibo/"),
-              ($site + "/weibo/index.html"),
-              ($site + "/xiaohongshu/"),
-              ($site + "/xiaohongshu/index.html"),
-              ($site + "/douyin/"),
-              ($site + "/douyin/index.html"),
-              ($site + "/toutiao/"),
-              ($site + "/toutiao/index.html"),
-              ($site + "/zhihu/"),
-              ($site + "/zhihu/index.html")
-            ]
-          }')
+          # 固定 URL：首页 + 5 个平台最新页（目录形式与 index.html 形式都清）
+          plugin_urls=(
+            "/" "/index.html"
+            "/weibo/" "/weibo/index.html"
+            "/xiaohongshu/" "/xiaohongshu/index.html"
+            "/douyin/" "/douyin/index.html"
+            "/toutiao/" "/toutiao/index.html"
+            "/zhihu/" "/zhihu/index.html"
+          )
 
-          result=$(curl -sS -X DELETE \
-            "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
-            -H "Authorization: Bearer ${CF_TOKEN}" \
-            -H "Content-Type: application/json" \
-            --data "$payload")
-          echo "$result" | jq '{success, errors, messages}'
-          echo "$result" | jq -e '.success == true' >/dev/null
+          # 动态扫描所有归档页：平台/年/月/日/index.html → /平台/年/月/日/ 与 /平台/年/月/日/index.html
+          archive_urls=()
+          while IFS= read -r f; do
+            rel="${f#./}"                 # weibo/2026/12/14/index.html
+            dir="${rel%/index.html}"      # weibo/2026/12/14
+            archive_urls+=("/$dir/" "/$rel")
+          done < <(find . -type f -path './*/20[0-9][0-9]/[0-9][0-9]/[0-9][0-9]/index.html' | sort)
+          echo "归档页文件数: $((${#archive_urls[@]} / 2))，总 URL 数: $((${#plugin_urls[@]} + ${#archive_urls[@]}))"
+
+          all_paths=("${plugin_urls[@]}" "${archive_urls[@]}")
+          # Cloudflare 单次 purge 上限 30 个 URL，分批发送
+          batch=30
+          total=${#all_paths[@]}
+          for ((start=0; start<total; start+=batch)); do
+            chunk=("${all_paths[@]:start:batch}")
+            payload=$(printf '%s\n' "${chunk[@]}" | jq -R --arg site "$SITE" '$site + .' | jq -sc '{files: .}')
+            echo "清缓存批次: $((start/batch + 1))，URL 数: ${#chunk[@]}"
+            result=$(curl -sS -X DELETE \
+              "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CF_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data "$payload")
+            echo "$result" | jq '{success, errors, messages}'
+            echo "$result" | jq -e '.success == true' >/dev/null
+          done
