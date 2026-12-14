@@ -49,6 +49,21 @@
   .archive-badge{display:inline-block;margin-bottom:10px;padding:4px 10px;
     background:#f0f1f3;color:var(--muted);border-radius:999px;font-size:12px;font-weight:600}
 
+  /* 历史归档导航 */
+  .archive-nav{margin-top:22px;padding:16px 18px;background:#fafafa;
+    border:1px solid var(--line);border-radius:var(--radius)}
+  .archive-nav h3{margin:0 0 10px;font-size:14px;color:var(--ink)}
+  .archive-group{margin-bottom:12px}
+  .archive-group:last-child{margin-bottom:0}
+  .archive-group .gname{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .archive-dates{display:flex;flex-wrap:wrap;gap:8px}
+  .archive-dates a{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    color:var(--brand-2);font-size:13px;font-weight:600;text-decoration:none}
+  .archive-dates a:hover{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+  .archive-dates a.current{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+  .archive-empty{margin:0;font-size:13px;color:var(--muted)}
+
   /* 来源与免责 */
   .note{margin-top:22px;padding:16px 18px;background:#fafafa;border:1px solid var(--line);
     border-radius:var(--radius);font-size:13px;color:var(--muted)}
@@ -266,6 +281,34 @@
     </div>
 
   </section>
+<section class="archive-nav">
+      <h3>历史归档</h3>
+      <div class="archive-group">
+        <span class="gname">微博热搜</span>
+        <div class="archive-dates"><a href="../../../../weibo/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../weibo/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">小红书热榜</span>
+        <div class="archive-dates"><a href="../../../../xiaohongshu/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../xiaohongshu/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">抖音热榜</span>
+        <div class="archive-dates"><a href="../../../../douyin/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../douyin/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">头条热榜</span>
+        <div class="archive-dates"><a href="../../../../toutiao/2026/12/14/index.html" class="current">2026-12-14</a>
+<a href="../../../../toutiao/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">知乎热榜</span>
+        <div class="archive-dates"><a href="../../../../zhihu/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../zhihu/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+    </section>
 
   <section class="note">
     <h3>数据来源与免责声明</h3>
