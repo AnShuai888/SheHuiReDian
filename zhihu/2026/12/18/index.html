@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="知乎热榜榜单快照，仅显示排名，标注数据来源与免责声明。">
+<title>社会热点 · 知乎热榜 2026-12-18</title>
+<style>
+
+  :root{
+    --brand-1:#1c1c1a; --brand-2:#b23a2b; --brand-3:#9a6b3f;
+    --bg:#ffffff; --panel:#ffffff; --ink:#1c1c1a; --muted:#6b6862;
+    --line:#e5e7eb; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+
+  /* 顶部导航 */
+  .site-nav{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;border-bottom:1px solid var(--line)}
+  .site-nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+  .site-nav .brand svg{width:22px;height:22px}
+  .site-nav .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .site-nav .links a{font-size:13px;color:var(--muted);text-decoration:none}
+  .site-nav .links a:hover,.site-nav .links a.active{color:var(--brand-2)}
+  .site-nav .meta{font-size:13px;color:var(--muted)}
+
+  /* Hero */
+  .hero{padding:28px 0 22px;border-bottom:1px solid var(--line)}
+  .hero h1{margin:0 0 8px;font-size:30px;line-height:1.25;
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    letter-spacing:.5px}
+  .hero h1::before{content:"";display:block;width:48px;height:4px;background:var(--brand-2);margin-bottom:14px;border-radius:2px}
+  .hero .sub{margin:0;color:var(--muted);font-size:14px}
+  .hero .sub b{color:var(--brand-2)}
+
+  /* 抓取状态提示 */
+  .notice{margin-top:18px;padding:12px 16px;background:#fff8e6;border:1px solid #e8cf9a;
+    border-radius:var(--radius);font-size:13px;color:#7a5a12}
+  .notice-error{background:#fdf1f0;border-color:#e9bdb8;color:#93332a}
+
+  /* 归档标记 */
+  .archive-badge{display:inline-block;margin-bottom:10px;padding:4px 10px;
+    background:#f0f1f3;color:var(--muted);border-radius:999px;font-size:12px;font-weight:600}
+
+  /* 历史归档导航 */
+  .archive-nav{margin-top:22px;padding:16px 18px;background:#fafafa;
+    border:1px solid var(--line);border-radius:var(--radius)}
+  .archive-nav h3{margin:0 0 10px;font-size:14px;color:var(--ink)}
+  .archive-group{margin-bottom:12px}
+  .archive-group:last-child{margin-bottom:0}
+  .archive-group .gname{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .archive-dates{display:flex;flex-wrap:wrap;gap:8px}
+  .archive-dates a{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    color:var(--brand-2);font-size:13px;font-weight:600;text-decoration:none}
+  .archive-dates a:hover{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+  .archive-dates a.current{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+  .archive-empty{margin:0;font-size:13px;color:var(--muted)}
+
+  /* 来源与免责 */
+  .note{margin-top:22px;padding:16px 18px;background:#fafafa;border:1px solid var(--line);
+    border-radius:var(--radius);font-size:13px;color:var(--muted)}
+  .note h3{margin:0 0 8px;font-size:14px;color:var(--ink)}
+  .note p{margin:6px 0}
+  .note a{color:var(--brand-3);word-break:break-all}
+  .site-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:640px){
+    .wrap{padding:0 12px 32px}
+    .hero h1{font-size:25px}
+    .site-nav .links{gap:10px}
+    .site-nav .meta{display:none}
+    .title a,.note a{display:inline-block;padding:4px 0}
+  }
+
+  /* 榜单 */
+  .board{margin-top:22px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden}
+  .board-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;border-bottom:1px solid var(--line);background:#fafafa}
+  .board-hd h2{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+  .board-hd h2 svg{width:18px;height:18px;color:var(--brand-2)}
+  .board-hd .cnt{font-size:13px;color:var(--muted)}
+  ol.list{list-style:none;margin:0;padding:0}
+  .row{display:flex;align-items:flex-start;gap:14px;padding:13px 18px;
+    border-bottom:1px solid var(--line);min-height:44px}
+  .row:last-child{border-bottom:none}
+  .row:hover{background:#f7f8fa}
+  .rank{flex:0 0 34px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    border-radius:8px;background:#f0f1f3;color:var(--muted);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rank.top{background:var(--brand-2);color:#fff}
+  .title{flex:1;font-size:15px;word-break:break-word}
+  .title a{color:var(--ink);text-decoration:none}
+  .title a:hover{color:var(--brand-2);text-decoration:underline}
+  .row.extra-row{display:none}
+  .board.expanded .row.extra-row{display:flex}
+  .row.empty-row{color:var(--muted);justify-content:center}
+
+  .expand-wrap{padding:14px 18px;text-align:center;border-top:1px solid var(--line)}
+  .expand-btn{min-height:44px;padding:0 22px;border:1px solid var(--brand-2);border-radius:8px;
+    background:#fff;color:var(--brand-2);font-size:14px;font-weight:600;cursor:pointer}
+  .expand-btn:hover{background:var(--brand-2);color:#fff}
+
+  @media (max-width:640px){
+    .board-hd{padding:12px 14px}
+    .row{padding:12px 14px;gap:10px}
+    .rank{flex-basis:30px;width:30px;height:30px}
+    .title{font-size:15px}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site-nav">
+    <a class="brand" href="../../../../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>
+      </svg>
+      社会热点
+    </a>
+    <div class="links"><a class="" href="../../../../index.html">总榜首页</a>
+<a class="" href="../../../../weibo/index.html">微博</a>
+<a class="" href="../../../../xiaohongshu/index.html">小红书</a>
+<a class="" href="../../../../douyin/index.html">抖音</a>
+<a class="" href="../../../../toutiao/index.html">头条</a>
+<a class="active" href="index.html">知乎</a></div>
+    <span class="meta">榜单快照</span>
+  </nav>
+
+  <header class="hero">
+      <span class="archive-badge">历史归档 · 2026-12-18</span>
+
+    <h1>知乎热榜</h1>
+    <p class="sub">快照时间 <b>2026-12-18 19:00</b> · 共 <b>29</b> 条 · 仅显示排名，点击标题查看原文</p>
+  </header>
+
+  <section class="board" id="board">
+    <div class="board-hd">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20V10M18 20V4M6 20v-4"/>
+        </svg>
+        热榜排名
+      </h2>
+      <span class="cnt">Top 29</span>
+    </div>
+    <ol class="list">
+        <li class="row" id="rank-1">
+          <span class="rank top">1</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116132578923233785" target="_blank" rel="noopener noreferrer">如何看待媒体曝美国科学家为了研究悲伤，杀死了十二只郊狼的终生伴侣？</a></span>
+        </li>
+        <li class="row" id="rank-2">
+          <span class="rank top">2</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116885433758111387" target="_blank" rel="noopener noreferrer">如何看待美国总统特朗普在《爱泼斯坦档案透明法案II》即将生效前几分钟将其否决？</a></span>
+        </li>
+        <li class="row" id="rank-3">
+          <span class="rank top">3</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116921375936078728" target="_blank" rel="noopener noreferrer">云南一男子称医院抱错致两个家庭交叉错养孩子3年，目前已换回，哪些环节可能导致抱错？医院要承担哪些责任？</a></span>
+        </li>
+        <li class="row" id="rank-4">
+          <span class="rank">4</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2117219070928015648" target="_blank" rel="noopener noreferrer">西南交大女生与库迪店员起争执，将热饮泼向店员面部，事后已道歉，怎么一步步发展到这一步的？本可怎样避免？</a></span>
+        </li>
+        <li class="row" id="rank-5">
+          <span class="rank">5</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116853542363387787" target="_blank" rel="noopener noreferrer">你怎么看「杜姆带着毫无防护的老婆孩子观看实验，出了事故不怪自己反而怪美队」这种言论？</a></span>
+        </li>
+        <li class="row" id="rank-6">
+          <span class="rank">6</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2117197249088452464" target="_blank" rel="noopener noreferrer">贝森特称：未来比H200更先进芯片或卖给中国，英伟达涨近12%，大空头伯里已买英伟达看涨期权，怎么看？</a></span>
+        </li>
+        <li class="row" id="rank-7">
+          <span class="rank">7</span>
+          <span class="title"><a href="https://www.zhihu.com/question/444389644" target="_blank" rel="noopener noreferrer">鱼类一生都在水中，为什么它们的皮肤不会泡胀腐烂？</a></span>
+        </li>
+        <li class="row" id="rank-8">
+          <span class="rank">8</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2087857267311895439" target="_blank" rel="noopener noreferrer">周杰伦以前能捧红蔡依林、南拳妈妈等人，现在为何捧不红曹杨、派伟俊等人？</a></span>
+        </li>
+        <li class="row" id="rank-9">
+          <span class="rank">9</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116208452532039956" target="_blank" rel="noopener noreferrer">水谷隼投资失败称「8000万奖金一瞬间就没了，速度和孙颖莎拉球一样快」，亏钱真能和孙颖莎拉球一样快吗？</a></span>
+        </li>
+        <li class="row" id="rank-10">
+          <span class="rank">10</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116999105213884119" target="_blank" rel="noopener noreferrer">怎么看 Levent把 1450 万行代码混淆，称 AI 能看懂，引发大规模联署谴责他的反科学行为？</a></span>
+        </li>
+        <li class="row" id="rank-11">
+          <span class="rank">11</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116186213304615856" target="_blank" rel="noopener noreferrer">雷军发文称小米汽车全系低温高速续航达成率超 60%，这一表现属于什么行业水平？</a></span>
+        </li>
+        <li class="row" id="rank-12">
+          <span class="rank">12</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116933238664979301" target="_blank" rel="noopener noreferrer">如何看待腾势Z纽北取得6分50秒964成绩，跻身最速量产电动车？</a></span>
+        </li>
+        <li class="row" id="rank-13">
+          <span class="rank">13</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2114722385740014582" target="_blank" rel="noopener noreferrer">女子雨夜在高速逆行近五十公里，车速飙至 136km/h，获刑三年，未造成伤亡为啥要判刑？判决依据是啥？</a></span>
+        </li>
+        <li class="row" id="rank-14">
+          <span class="rank">14</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116658830516016963" target="_blank" rel="noopener noreferrer">00后交大「本质哥」全网求见梁文锋，声称让周受资当CFO，如何看待其创业构想？为何引发创投圈热议？</a></span>
+        </li>
+        <li class="row" id="rank-15">
+          <span class="rank">15</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2115994173757247581" target="_blank" rel="noopener noreferrer">北方人是怎样判断陌生地方的东南西北方位的？</a></span>
+        </li>
+        <li class="row" id="rank-16">
+          <span class="rank">16</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116973431816189895" target="_blank" rel="noopener noreferrer">欧盟因「成瘾性」对TikTok开出19.1亿欧元罚单，TikTok称将上诉，如何看待这一处罚？</a></span>
+        </li>
+        <li class="row" id="rank-17">
+          <span class="rank">17</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116084112406716441" target="_blank" rel="noopener noreferrer">冯骥称以后 AI 使用技巧都会过时，只要「会许愿」就行，这个观点有道理吗？</a></span>
+        </li>
+        <li class="row" id="rank-18">
+          <span class="rank">18</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116187989940491265" target="_blank" rel="noopener noreferrer">山西晋中被曝付费可进入未开放国保古建触碰壁画，会对文物造成哪些损害？组织者和参与者需承担哪些责任？</a></span>
+        </li>
+        <li class="row" id="rank-19">
+          <span class="rank">19</span>
+          <span class="title"><a href="https://www.zhihu.com/question/542760928" target="_blank" rel="noopener noreferrer">扬子鳄的战斗力真的只能和成年大鹅打成平手么？</a></span>
+        </li>
+        <li class="row" id="rank-20">
+          <span class="rank">20</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116592233424085238" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 提升这么大，为什么 OpenAI 只加 0.1 不叫 GPT-7？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-21">
+          <span class="rank">21</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2117215231445427970" target="_blank" rel="noopener noreferrer">中央气象台发布今冬首个暴雪橙色预警，湖北、湖南、江西、浙江将有暴雪，目前情况如何？你那里雪大吗？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-22">
+          <span class="rank">22</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116571611755198152" target="_blank" rel="noopener noreferrer">小伙全麻手术后狂飙英文，清醒后称完全不知道说了什么，为啥会这样？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-23">
+          <span class="rank">23</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2115404869221851310" target="_blank" rel="noopener noreferrer">老鹰球员丹尼尔斯称现在任意 NBA 球队都能赢二三十年前球队 30 分，这个说法合理吗？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-24">
+          <span class="rank">24</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2105832809449402709" target="_blank" rel="noopener noreferrer">导师老说要有「问题意识」，到底什么是「问题意识」？怎么培养？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-25">
+          <span class="rank">25</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116679312959198140" target="_blank" rel="noopener noreferrer">如何评价知友张凯羿论文提出的「一般椭圆曲线离散对数有经典次指数算法」等结论？对加密和比特币有何影响？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-26">
+          <span class="rank">26</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2116474592348972192" target="_blank" rel="noopener noreferrer">EpicCEO 称 AI 几周就能复刻《GTA6》，该观点是否低估了游戏开发的难度？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-27">
+          <span class="rank">27</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2117299469222011877" target="_blank" rel="noopener noreferrer">官方通报ChinaGT上海站撞车起火事故，承办单位构成违法行为被罚50万元，哪些信息值得关注？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-28">
+          <span class="rank">28</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2117170031117201997" target="_blank" rel="noopener noreferrer">2627赛季NBA常规赛独行侠 108:111 76 人，如何评价这场比赛？</a></span>
+        </li>
+        <li class="row extra-row" id="rank-29">
+          <span class="rank">29</span>
+          <span class="title"><a href="https://www.zhihu.com/question/2034995655106637961" target="_blank" rel="noopener noreferrer">平菇你们推荐怎么做好吃？</a></span>
+        </li>
+    </ol>
+    <div class="expand-wrap">
+      <button type="button" class="expand-btn" id="expandBtn">展开全部 29 条（再看 9 条）</button>
+    </div>
+
+  </section>
+<section class="archive-nav">
+      <h3>历史归档</h3>
+      <div class="archive-group">
+        <span class="gname">微博热搜</span>
+        <div class="archive-dates"><a href="../../../../weibo/2026/12/18/index.html">2026-12-18</a>
+<a href="../../../../weibo/2026/12/17/index.html">2026-12-17</a>
+<a href="../../../../weibo/2026/12/16/index.html">2026-12-16</a>
+<a href="../../../../weibo/2026/12/15/index.html">2026-12-15</a>
+<a href="../../../../weibo/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../weibo/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">小红书热榜</span>
+        <div class="archive-dates"><a href="../../../../xiaohongshu/2026/12/18/index.html">2026-12-18</a>
+<a href="../../../../xiaohongshu/2026/12/17/index.html">2026-12-17</a>
+<a href="../../../../xiaohongshu/2026/12/16/index.html">2026-12-16</a>
+<a href="../../../../xiaohongshu/2026/12/15/index.html">2026-12-15</a>
+<a href="../../../../xiaohongshu/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../xiaohongshu/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">抖音热榜</span>
+        <div class="archive-dates"><a href="../../../../douyin/2026/12/18/index.html">2026-12-18</a>
+<a href="../../../../douyin/2026/12/17/index.html">2026-12-17</a>
+<a href="../../../../douyin/2026/12/16/index.html">2026-12-16</a>
+<a href="../../../../douyin/2026/12/15/index.html">2026-12-15</a>
+<a href="../../../../douyin/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../douyin/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">头条热榜</span>
+        <div class="archive-dates"><a href="../../../../toutiao/2026/12/18/index.html">2026-12-18</a>
+<a href="../../../../toutiao/2026/12/17/index.html">2026-12-17</a>
+<a href="../../../../toutiao/2026/12/16/index.html">2026-12-16</a>
+<a href="../../../../toutiao/2026/12/15/index.html">2026-12-15</a>
+<a href="../../../../toutiao/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../toutiao/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+      <div class="archive-group">
+        <span class="gname">知乎热榜</span>
+        <div class="archive-dates"><a href="../../../../zhihu/2026/12/18/index.html" class="current">2026-12-18</a>
+<a href="../../../../zhihu/2026/12/17/index.html">2026-12-17</a>
+<a href="../../../../zhihu/2026/12/16/index.html">2026-12-16</a>
+<a href="../../../../zhihu/2026/12/15/index.html">2026-12-15</a>
+<a href="../../../../zhihu/2026/12/14/index.html">2026-12-14</a>
+<a href="../../../../zhihu/2026/12/13/index.html">2026-12-13</a></div>
+      </div>
+    </section>
+
+  <section class="note">
+    <h3>数据来源与免责声明</h3>
+    <p>当前快照来源：<a href="https://60s.viki.moe/" target="_blank" rel="noopener noreferrer">60s API</a> · <a href="https://newsnow.busiyi.world/" target="_blank" rel="noopener noreferrer">newsnow</a> · <a href="https://github.com/imsyy/DailyHotApi" target="_blank" rel="noopener noreferrer">DailyHotApi</a> · <a href="https://uapis.cn/" target="_blank" rel="noopener noreferrer">UAPI</a>。榜单为某一时刻的快照，非实时数据，排名随时间变化。</p>
+    <p>本站为个人非商业项目，仅作信息聚合与整理。热榜条目内容、文字及衍生权利归原平台及原作者所有；本站不对条目内容负责。如需商业使用、转载或数据再分发，请联系原平台获得授权；如有侵权或下架诉求，请联系qianande@qq.com处理。</p>
+  </section>
+
+  <footer class="site-footer">
+    <span>社会热点 · 知乎热榜快照</span>
+    <span>更新于 2026-12-18 19:00</span>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("expandBtn");
+  var board=document.getElementById("board");
+  if(btn && board){
+    btn.onclick=function(){
+      var on=board.classList.toggle("expanded");
+      btn.textContent = on ? "收起（仅看前 20 条）" : "展开全部 29 条（再看 9 条）";
+    };
+  }
+})();
+</script>
+</body>
+</html>
