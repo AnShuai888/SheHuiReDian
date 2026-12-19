@@ -64,11 +64,20 @@
   .archive-dates a.current{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
   .archive-empty{margin:0;font-size:13px;color:var(--muted)}
 
+  /* 纠错举报入口 */
+  .report-bar{margin-top:14px;padding:10px 14px;background:#f7f8fa;
+    border:1px solid var(--line);border-radius:var(--radius);font-size:13px;color:var(--muted)}
+  .report-bar b{color:var(--ink)}
+  .report-bar a{color:var(--brand-2);font-weight:600}
+  .site-nav .meta a{color:var(--brand-2);font-weight:600;text-decoration:none}
+  .site-nav .meta a:hover{text-decoration:underline}
+
   /* 来源与免责 */
   .note{margin-top:22px;padding:16px 18px;background:#fafafa;border:1px solid var(--line);
     border-radius:var(--radius);font-size:13px;color:var(--muted)}
   .note h3{margin:0 0 8px;font-size:14px;color:var(--ink)}
   .note p{margin:6px 0}
+  .note b{color:var(--ink)}
   .note a{color:var(--brand-3);word-break:break-all}
   .site-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
     font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -143,6 +152,10 @@
     <h1>小红书热榜</h1>
     <p class="sub">快照时间 <b>暂无</b> · 共 <b>0</b> 条 · 仅显示排名，点击标题查看原文</p>
   </header>
+      <div class="report-bar">
+        <b>内容纠错与下架申请：</b>条目有误、失效或涉及侵权，请邮件联系 <a href="mailto:qianande@qq.com">qianande@qq.com</a>，我们将在 <b>24 小时内</b>核实并处理。
+      </div>
+
       <div class="notice notice-error">
         暂无数据：抓取失败
       </div>
@@ -215,7 +228,9 @@
   <section class="note">
     <h3>数据来源与免责声明</h3>
     <p>当前快照来源：<a href="https://60s.viki.moe/" target="_blank" rel="noopener noreferrer">60s API</a> · <a href="https://newsnow.busiyi.world/" target="_blank" rel="noopener noreferrer">newsnow</a> · <a href="https://github.com/imsyy/DailyHotApi" target="_blank" rel="noopener noreferrer">DailyHotApi</a> · <a href="https://uapis.cn/" target="_blank" rel="noopener noreferrer">UAPI</a>。榜单为某一时刻的快照，非实时数据，排名随时间变化。</p>
-    <p>本站为个人非商业项目，仅作信息聚合与整理。热榜条目内容、文字及衍生权利归原平台及原作者所有；本站不对条目内容负责。如需商业使用、转载或数据再分发，请联系原平台获得授权；如有侵权或下架诉求，请联系qianande@qq.com处理。</p>
+    <p><b>呈现方式：</b>本站按各平台公开热榜的原始顺序与原始标题呈现条目，条目文字不作改写、截断或增补，链接直接指向原平台对应页面。本站不对榜单内容作筛选、分类、评论或二次编辑，观点与解读均归属原平台及原作者。</p>
+    <p><b>归档说明：</b>本页为 2026-12-18 的历史快照，记录的是抓取时刻的榜单状态，不代表当前榜单情况。原平台可能已修改、删除或更新相关内容，链接跳转结果以原平台实时页面为准。</p>
+    <p>本站为个人非商业项目，仅作信息聚合与整理。热榜条目内容、文字及衍生权利归原平台及原作者所有；本站不对条目内容负责。如需商业使用、转载或数据再分发，请联系原平台获得授权；如有侵权或下架诉求，请联系 <a href="mailto:qianande@qq.com">qianande@qq.com</a> 处理，我们将在收到通知后 24 小时内核实并移除相关条目。</p>
   </section>
 
   <footer class="site-footer">
